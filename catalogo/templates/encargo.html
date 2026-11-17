@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Realizar encargo{% endblock %}
+
+{% block contenido %}
+
+<h2>Realizar encargo</h2>
+
+<h3>{{ producto.nombre }}</h3>
+
+<p>Precio: ${{ producto.precio }}</p>
+<p>Stock disponible: {{ producto.stock }}</p>
+
+<form method="POST">
+    {% csrf_token %}
+
+    {{ formulario.as_p }}
+
+    <button type="submit">Confirmar encargo</button>
+</form>
+
+<a href="{% url 'detalle_producto' producto.id %}">
+    Volver al producto
+</a>
+
+{% endblock %}

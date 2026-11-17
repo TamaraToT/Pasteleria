@@ -34,6 +34,11 @@
 
 {% if producto.stock > 0 %}
     <p>Disponible para encargar.</p>
+
+    <a href="{% url 'crear_encargo' producto.id %}">
+        <button type="button">Encargar</button>
+    </a>
+
 {% else %}
     <p>Agotado por hoy.</p>
 {% endif %}

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Comprobante de encargo{% endblock %}
+
+{% block contenido %}
+
+<h2>¡Encargo realizado correctamente!</h2>
+
+<p>Gracias por comprar en nuestra pastelería.</p>
+
+<hr>
+
+<h3>Datos del encargo</h3>
+
+<p><strong>Código del encargo:</strong> {{ encargo.codigo }}</p>
+
+<p><strong>Producto:</strong> {{ encargo.producto.nombre }}</p>
+
+<p><strong>Cliente:</strong> {{ encargo.nombre_cliente }}</p>
+
+<p><strong>Correo:</strong> {{ encargo.correo }}</p>
+
+<p><strong>Cantidad:</strong> {{ encargo.cantidad }}</p>
+
+<p><strong>Fecha de retiro:</strong> {{ encargo.fecha_retiro|date:"d/m/Y" }}</p>
+
+<p><strong>Fecha del encargo:</strong> {{ encargo.fecha_encargo|date:"d/m/Y H:i" }}</p>
+
+<hr>
+
+<h3>Total a pagar: ${{ total }}</h3>
+
+<a href="{% url 'inicio' %}">Volver al catálogo</a>
+
+{% endblock %}

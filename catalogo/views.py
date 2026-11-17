@@ -75,3 +75,16 @@ def crear_encargo(request, id):
         'formulario': formulario,
         'producto': producto
     })
+
+def comprobante(request, codigo):
+    encargo = get_object_or_404(
+        Encargo,
+        codigo=codigo
+    )
+
+    total = encargo.producto.precio * encargo.cantidad
+
+    return render(request, 'comprobante.html', {
+        'encargo': encargo,
+        'total': total
+    })
