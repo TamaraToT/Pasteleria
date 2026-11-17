@@ -1,3 +1,4 @@
+
 {% extends 'base.html' %}
 
 {% block titulo %}Inicio - Pastelería{% endblock %}
@@ -18,7 +19,8 @@
         <option value="">Todas las líneas</option>
 
         {% for linea in lineas %}
-            <option value="{{ linea.id }}">
+            <option value="{{ linea.id }}"
+                {% if request.GET.linea == linea.id|stringformat:"s" %}selected{% endif %}>
                 {{ linea.nombre }}
             </option>
         {% endfor %}
