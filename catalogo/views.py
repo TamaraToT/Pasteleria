@@ -1,8 +1,7 @@
-from django.shortcuts import render, get_object_or_404
-from .models import Linea, Producto
-from django.shortcuts import redirect
-from .forms import EncargoForm
+from django.shortcuts import render, get_object_or_404, redirect
+
 from .models import Linea, Producto, Encargo
+from .forms import EncargoForm
 
 
 def inicio(request):
@@ -35,12 +34,20 @@ def detalle_producto(request, id):
         'producto': producto
     })
 
+
 def crear_encargo(request, id):
     producto = get_object_or_404(
         Producto,
         id=id,
         disponible=True
     )
+
+    # Evitar encargos si el producto no tiene stock
+    if producto.stock <= 0:
+        return redirect(
+            'detalle_producto',
+            id=producto.id
+        )
 
     if request.method == 'POST':
         formulario = EncargoForm(
@@ -75,6 +82,7 @@ def crear_encargo(request, id):
         'formulario': formulario,
         'producto': producto
     })
+
 
 def comprobante(request, codigo):
     encargo = get_object_or_404(
