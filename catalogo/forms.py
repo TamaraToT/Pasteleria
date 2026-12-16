@@ -4,13 +4,12 @@ from django.utils import timezone
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
 
+
 class EncargoForm(forms.ModelForm):
 
     class Meta:
         model = Encargo
         fields = [
-            'nombre_cliente',
-            'correo',
             'fecha_retiro',
             'cantidad'
         ]
@@ -49,7 +48,6 @@ class EncargoForm(forms.ModelForm):
             )
 
         return fecha
-
 
 class RegistroForm(UserCreationForm):
     email = forms.EmailField(required=True)

@@ -1,12 +1,13 @@
+
 from django.shortcuts import render, get_object_or_404, redirect
-from .models import Linea, Producto, Encargo
-from .forms import EncargoForm
 from django.contrib.auth import login, logout
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.decorators import login_required
 from django.utils.http import url_has_allowed_host_and_scheme
-from .forms import RegistroForm
+
+from .models import Linea, Producto, Encargo
 from .forms import EncargoForm, RegistroForm
+
 
 def inicio(request):
     productos = Producto.objects.filter(disponible=True)
@@ -39,6 +40,7 @@ def detalle_producto(request, id):
     })
 
 
+@login_required(login_url='ingresar')
 def crear_encargo(request, id):
     producto = get_object_or_404(
         Producto,
@@ -46,7 +48,6 @@ def crear_encargo(request, id):
         disponible=True
     )
 
-    # Evitar encargos si el producto no tiene stock
     if producto.stock <= 0:
         return redirect(
             'detalle_producto',
@@ -61,7 +62,13 @@ def crear_encargo(request, id):
 
         if formulario.is_valid():
             encargo = formulario.save(commit=False)
+
             encargo.producto = producto
+            encargo.usuario = request.user
+            encargo.nombre_cliente = (
+                request.user.first_name or request.user.username
+            )
+            encargo.correo = request.user.email
 
             if encargo.cantidad > producto.stock:
                 formulario.add_error(
@@ -88,10 +95,12 @@ def crear_encargo(request, id):
     })
 
 
+@login_required(login_url='ingresar')
 def comprobante(request, codigo):
     encargo = get_object_or_404(
         Encargo,
-        codigo=codigo
+        codigo=codigo,
+        usuario=request.user
     )
 
     total = encargo.producto.precio * encargo.cantidad
