@@ -1,0 +1,25 @@
+
+{% extends 'base.html' %}
+
+{% block titulo %}Iniciar sesión{% endblock %}
+
+{% block contenido %}
+
+<h2>Iniciar sesión</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <input type="hidden" name="next" value="{{ next }}">
+
+    {{ formulario.as_p }}
+
+    <button type="submit">Ingresar</button>
+</form>
+
+<p>
+    ¿No tienes cuenta?
+    <a href="{% url 'registro' %}">Regístrate aquí</a>
+</p>
+
+{% endblock %}

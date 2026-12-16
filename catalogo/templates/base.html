@@ -12,6 +12,25 @@
 
         <nav>
             <a href="/">Inicio</a>
+
+            {% if user.is_authenticated %}
+
+                <span>
+                    Bienvenido, {{ user.first_name|default:user.username }}
+                </span>
+
+                <form method="POST" action="{% url 'salir' %}">
+                    {% csrf_token %}
+                    <button type="submit">Cerrar sesión</button>
+                </form>
+
+            {% else %}
+
+                <a href="{% url 'ingresar' %}">Iniciar sesión</a>
+
+                <a href="{% url 'registro' %}">Registrarse</a>
+
+            {% endif %}
         </nav>
     </header>
 
@@ -22,3 +41,4 @@
 
 </body>
 </html>
+

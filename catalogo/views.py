@@ -1,8 +1,12 @@
 from django.shortcuts import render, get_object_or_404, redirect
-
 from .models import Linea, Producto, Encargo
 from .forms import EncargoForm
-
+from django.contrib.auth import login, logout
+from django.contrib.auth.forms import AuthenticationForm
+from django.contrib.auth.decorators import login_required
+from django.utils.http import url_has_allowed_host_and_scheme
+from .forms import RegistroForm
+from .forms import EncargoForm, RegistroForm
 
 def inicio(request):
     productos = Producto.objects.filter(disponible=True)
@@ -96,3 +100,59 @@ def comprobante(request, codigo):
         'encargo': encargo,
         'total': total
     })
+
+
+def registro(request):
+    if request.method == 'POST':
+        formulario = RegistroForm(request.POST)
+
+        if formulario.is_valid():
+            formulario.save()
+            return redirect('ingresar')
+    else:
+        formulario = RegistroForm()
+
+    return render(request, 'registro.html', {
+        'formulario': formulario
+    })
+
+
+def ingresar(request):
+    siguiente = request.POST.get(
+        'next',
+        request.GET.get('next', '')
+    )
+
+    if request.method == 'POST':
+        formulario = AuthenticationForm(
+            request,
+            data=request.POST
+        )
+
+        if formulario.is_valid():
+            usuario = formulario.get_user()
+            login(request, usuario)
+
+            if url_has_allowed_host_and_scheme(
+                siguiente,
+                allowed_hosts={request.get_host()},
+                require_https=request.is_secure()
+            ):
+                return redirect(siguiente)
+
+            return redirect('inicio')
+    else:
+        formulario = AuthenticationForm(request)
+
+    return render(request, 'ingresar.html', {
+        'formulario': formulario,
+        'next': siguiente
+    })
+
+
+@login_required
+def salir(request):
+    if request.method == 'POST':
+        logout(request)
+
+    return redirect('inicio')

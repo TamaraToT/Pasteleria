@@ -21,4 +21,9 @@ urlpatterns = [
         views.comprobante,
         name='comprobante'
     ),
+    path('registro/', views.registro, name='registro'),
+
+    path('ingresar/', views.ingresar, name='ingresar'),
+
+    path('salir/', views.salir, name='salir'),
 ]
