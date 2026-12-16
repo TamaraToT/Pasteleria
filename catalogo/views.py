@@ -111,6 +111,22 @@ def comprobante(request, codigo):
     })
 
 
+@login_required(login_url='ingresar')
+def mis_encargos(request):
+    encargos = Encargo.objects.filter(
+        usuario=request.user
+    ).select_related(
+        'producto'
+    ).order_by('-fecha_encargo')
+
+    for encargo in encargos:
+        encargo.total = encargo.producto.precio * encargo.cantidad
+
+    return render(request, 'mis_encargos.html', {
+        'encargos': encargos
+    })
+
+
 def registro(request):
     if request.method == 'POST':
         formulario = RegistroForm(request.POST)

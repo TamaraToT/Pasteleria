@@ -1,0 +1,31 @@
+
+{% extends 'base.html' %}
+
+{% block titulo %}Mis encargos{% endblock %}
+
+{% block contenido %}
+
+<h2>Mis encargos</h2>
+
+{% for encargo in encargos %}
+    <div>
+        <h3>{{ encargo.producto.nombre }}</h3>
+
+        <p><strong>Código:</strong> {{ encargo.codigo }}</p>
+        <p><strong>Cantidad:</strong> {{ encargo.cantidad }}</p>
+        <p><strong>Fecha de retiro:</strong> {{ encargo.fecha_retiro }}</p>
+        <p><strong>Total:</strong> ${{ encargo.total }}</p>
+
+        <a href="{% url 'comprobante' encargo.codigo %}">
+            Ver comprobante
+        </a>
+    </div>
+    <hr>
+
+{% empty %}
+    <p>Todavía no tienes encargos registrados.</p>
+{% endfor %}
+
+<a href="{% url 'inicio' %}">Volver al catálogo</a>
+
+{% endblock %}

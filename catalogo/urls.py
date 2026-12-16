@@ -26,4 +26,10 @@ urlpatterns = [
     path('ingresar/', views.ingresar, name='ingresar'),
 
     path('salir/', views.salir, name='salir'),
+
+    path(
+    'mis-encargos/',
+    views.mis_encargos,
+    name='mis_encargos'
+),
 ]
