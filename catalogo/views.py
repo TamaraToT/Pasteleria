@@ -8,6 +8,14 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from .models import Linea, Producto, Encargo
 from .forms import EncargoForm, RegistroForm
 
+from rest_framework import generics
+from rest_framework.permissions import AllowAny
+from django_filters.rest_framework import DjangoFilterBackend
+from rest_framework.filters import SearchFilter
+
+from .serializers import LineaSerializer, ProductoSerializer
+from .models import Linea, Producto
+
 
 def inicio(request):
     productos = Producto.objects.filter(disponible=True)
@@ -181,3 +189,24 @@ def salir(request):
         logout(request)
 
     return redirect('inicio')
+
+class LineaAPIList(generics.ListAPIView):
+    queryset = Linea.objects.all()
+    serializer_class = LineaSerializer
+    permission_classes = [AllowAny]
+
+
+class ProductoAPIList(generics.ListAPIView):
+    queryset = Producto.objects.all()
+    serializer_class = ProductoSerializer
+    permission_classes = [AllowAny]
+
+    filter_backends = [DjangoFilterBackend, SearchFilter]
+    filterset_fields = ['linea']
+    search_fields = ['nombre', 'descripcion']
+
+
+class ProductoAPIDetail(generics.RetrieveAPIView):
+    queryset = Producto.objects.all()
+    serializer_class = ProductoSerializer
+    permission_classes = [AllowAny]

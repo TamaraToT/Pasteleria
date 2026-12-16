@@ -1,3 +1,4 @@
+
 from django.urls import path
 from . import views
 
@@ -21,15 +22,33 @@ urlpatterns = [
         views.comprobante,
         name='comprobante'
     ),
+
     path('registro/', views.registro, name='registro'),
-
     path('ingresar/', views.ingresar, name='ingresar'),
-
     path('salir/', views.salir, name='salir'),
 
     path(
-    'mis-encargos/',
-    views.mis_encargos,
-    name='mis_encargos'
-),
+        'mis-encargos/',
+        views.mis_encargos,
+        name='mis_encargos'
+    ),
+
+    # API REST pública
+    path(
+        'api/lineas/',
+        views.LineaAPIList.as_view(),
+        name='api_lineas'
+    ),
+
+    path(
+        'api/productos/',
+        views.ProductoAPIList.as_view(),
+        name='api_productos'
+    ),
+
+    path(
+        'api/productos/<int:pk>/',
+        views.ProductoAPIDetail.as_view(),
+        name='api_producto_detalle'
+    ),
 ]
