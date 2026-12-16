@@ -9,11 +9,16 @@ from .models import Linea, Producto, Encargo
 from .forms import EncargoForm, RegistroForm
 
 from rest_framework import generics
-from rest_framework.permissions import AllowAny
+from rest_framework.permissions import AllowAny, IsAuthenticated, IsAdminUser
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.filters import SearchFilter
 
-from .serializers import LineaSerializer, ProductoSerializer
+from .serializers import (
+    LineaSerializer,
+    ProductoSerializer,
+    EncargoSerializer,
+    ProductoActualizarSerializer
+)
 from .models import Linea, Producto
 
 
@@ -206,7 +211,36 @@ class ProductoAPIList(generics.ListAPIView):
     search_fields = ['nombre', 'descripcion']
 
 
-class ProductoAPIDetail(generics.RetrieveAPIView):
+class ProductoAPIDetail(generics.RetrieveUpdateAPIView):
     queryset = Producto.objects.all()
-    serializer_class = ProductoSerializer
-    permission_classes = [AllowAny]
+
+    def get_permissions(self):
+        if self.request.method in ['GET', 'HEAD', 'OPTIONS']:
+            return [AllowAny()]
+
+        return [IsAdminUser()]
+
+    def get_serializer_class(self):
+        if self.request.method in ['PATCH', 'PUT']:
+            return ProductoActualizarSerializer
+
+        return ProductoSerializer
+
+
+class EncargoAPIList(generics.ListCreateAPIView):
+    serializer_class = EncargoSerializer
+    permission_classes = [IsAuthenticated]
+
+    def get_queryset(self):
+        return Encargo.objects.filter(
+            usuario=self.request.user
+        ).select_related('producto').order_by('-fecha_encargo')
+
+class EncargoAPIDetail(generics.RetrieveAPIView):
+    serializer_class = EncargoSerializer
+    permission_classes = [IsAuthenticated]
+
+    def get_queryset(self):
+        return Encargo.objects.filter(
+            usuario=self.request.user
+        ).select_related('producto')

@@ -51,4 +51,6 @@ urlpatterns = [
         views.ProductoAPIDetail.as_view(),
         name='api_producto_detalle'
     ),
+    path('api/encargos/', views.EncargoAPIList.as_view(), name='api_encargos'),
+    path('api/encargos/<int:pk>/', views.EncargoAPIDetail.as_view(), name='api_encargo_detalle'),
 ]
