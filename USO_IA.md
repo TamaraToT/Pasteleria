@@ -2,6 +2,14 @@
 
 Durante el desarrollo del proyecto Pastelería se utilizó ChatGPT como herramienta de apoyo para el aprendizaje.
 
+### Apoyo durante la etapa de despliegue
+
+Durante la etapa final del proyecto se utilizó ChatGPT como herramienta de apoyo para resolver dudas relacionadas con la configuración del entorno de producción y el despliegue de la aplicación en Render.
+
+La herramienta ayudó a comprender algunos errores, revisar posibles soluciones y orientar los pasos necesarios para conectar la aplicación con la base de datos PostgreSQL y cargar los datos iniciales.
+
+La configuración, ejecución de comandos, comprobaciones y pruebas del proyecto fueron realizadas por la estudiante, quien revisó y aplicó las indicaciones según las necesidades de su desarrollo.
+
 ## Herramienta utilizada
 
 - ChatGPT (OpenAI).
