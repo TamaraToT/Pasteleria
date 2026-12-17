@@ -1,0 +1,165 @@
+[
+{
+  "model": "catalogo.linea",
+  "pk": 1,
+  "fields": {
+    "nombre": "Tortas"
+  }
+},
+{
+  "model": "catalogo.linea",
+  "pk": 2,
+  "fields": {
+    "nombre": "Donuts"
+  }
+},
+{
+  "model": "catalogo.linea",
+  "pk": 3,
+  "fields": {
+    "nombre": "Bizcocho"
+  }
+},
+{
+  "model": "catalogo.linea",
+  "pk": 4,
+  "fields": {
+    "nombre": "Chocolate"
+  }
+},
+{
+  "model": "catalogo.producto",
+  "pk": 1,
+  "fields": {
+    "linea": 2,
+    "nombre": "Cheesscake",
+    "descripcion": "torta dulce",
+    "fotografia": "productos/cheeseecake.jpg",
+    "precio": 5000,
+    "porciones": 15,
+    "apto_celiacos": false,
+    "stock": 0,
+    "disponible": false
+  }
+},
+{
+  "model": "catalogo.producto",
+  "pk": 2,
+  "fields": {
+    "linea": 2,
+    "nombre": "Donut",
+    "descripcion": "Donut sabor a chocolate balado en vainilla",
+    "fotografia": "productos/images.jpg",
+    "precio": 23000,
+    "porciones": 3,
+    "apto_celiacos": true,
+    "stock": 95,
+    "disponible": true
+  }
+},
+{
+  "model": "catalogo.producto",
+  "pk": 3,
+  "fields": {
+    "linea": 3,
+    "nombre": "Campesina",
+    "descripcion": "Bizcocho blanco y manjar, humedecida en jugo de naranja (cobertura de crema o merengue)",
+    "fotografia": "productos/campesina.jpg",
+    "precio": 15000,
+    "porciones": 15,
+    "apto_celiacos": false,
+    "stock": 96,
+    "disponible": true
+  }
+},
+{
+  "model": "catalogo.producto",
+  "pk": 4,
+  "fields": {
+    "linea": 3,
+    "nombre": "Moca en Bizcocho",
+    "descripcion": "Bizcocho blanco, manjar, crema de moca y nuez, humedecida en café",
+    "fotografia": "productos/moca.jpg",
+    "precio": 14000,
+    "porciones": 15,
+    "apto_celiacos": false,
+    "stock": 90,
+    "disponible": true
+  }
+},
+{
+  "model": "catalogo.producto",
+  "pk": 5,
+  "fields": {
+    "linea": 4,
+    "nombre": "Matilda",
+    "descripcion": "Bizcocho de chocolate, ganache de chocolate y capa de manjar",
+    "fotografia": "productos/matilda.jpg",
+    "precio": 50000,
+    "porciones": 20,
+    "apto_celiacos": true,
+    "stock": 63,
+    "disponible": true
+  }
+},
+{
+  "model": "catalogo.producto",
+  "pk": 6,
+  "fields": {
+    "linea": 4,
+    "nombre": "Selva negra",
+    "descripcion": "Bizcocho de chocolate, crema y cereza",
+    "fotografia": "productos/selva_negra.jpg",
+    "precio": 14000,
+    "porciones": 25,
+    "apto_celiacos": true,
+    "stock": 99,
+    "disponible": true
+  }
+},
+{
+  "model": "catalogo.producto",
+  "pk": 7,
+  "fields": {
+    "linea": 1,
+    "nombre": "Hoja Manjar Nuez",
+    "descripcion": "Masa de hoja, manjar y nuez (cobertura de crema o merengue)",
+    "fotografia": "productos/Hoja-Crema-Manjar-Nuez-2024.png",
+    "precio": 12000,
+    "porciones": 25,
+    "apto_celiacos": true,
+    "stock": 43,
+    "disponible": true
+  }
+},
+{
+  "model": "catalogo.producto",
+  "pk": 8,
+  "fields": {
+    "linea": 1,
+    "nombre": "Holandesa Especial",
+    "descripcion": "Masa de hoja, manjar, crema pastelera y nuez",
+    "fotografia": "productos/27_MIF_3197_Torta_Holandesa_1080x1080.webp",
+    "precio": 12000,
+    "porciones": 30,
+    "apto_celiacos": true,
+    "stock": 52,
+    "disponible": true
+  }
+},
+{
+  "model": "catalogo.producto",
+  "pk": 9,
+  "fields": {
+    "linea": 1,
+    "nombre": "cinco sabores Tradicional",
+    "descripcion": "Bizcocho de chocolate y nuez, disco de merengue, hoja, crema, frambuesa, manjar y crema de moca",
+    "fotografia": "productos/cinco_sabores.jpg",
+    "precio": 15000,
+    "porciones": 40,
+    "apto_celiacos": true,
+    "stock": 0,
+    "disponible": true
+  }
+}
+]
